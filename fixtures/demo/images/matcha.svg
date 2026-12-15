@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <radialGradient id="mc-top" cx=".42" cy=".39" r=".59">
+      <stop stop-color="#b7c966"/><stop offset=".78" stop-color="#92a949"/>
+      <stop offset=".94" stop-color="#83923c"/><stop offset="1" stop-color="#aa762c"/>
+    </radialGradient>
+    <path id="mc-crust" d="M-66 2Q-69-9-62-21C-64-29-52-40-48-44Q-44-52-33-55Q-23-65-12-63Q4-70 13-64Q28-65 37-54Q52-51 57-34Q69-24 65-10Q70 1 64 12Q64 26 54 33Q49 50 33 53Q19 68 5 64Q-5 68-20 62Q-38 62-44 50Q-57 46-59 32Q-69 21-66 2Z"/>
+    <pattern id="mc-grain" patternUnits="userSpaceOnUse" width="41" height="36">
+      <path d="M3 5l2-1M13 26h.5M19 31l2-2M29 9h.3M36 23l-1 2M20 13l1-.5" stroke="#4d6126" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M12 9l4 1-5 3M6 25l-3 3 5-1M28 19l4-4v4M26 33l4-2-1 3" fill="#eced99"/>
+    </pattern>
+    <g id="mc-chunk">
+      <path fill="#637027" d="M-12 4l14 9 10-6-3-12-15-3z"/>
+      <path fill="#e1bc76" stroke="#986a34" stroke-width="1.5" d="M-10 2l2-9 11-3 7 6v9l-6 5-11-4z"/>
+      <path fill="#fff9d9" d="M-10 2l3-9 10-2 6 5-7 9z"/>
+      <path fill="white" d="M-8-1l2-6 8-1-6 3z"/>
+      <path fill="#ffdf9e" d="M2 5l7-9v8l-5 5z"/>
+    </g>
+    <g id="mc-cookie">
+      <ellipse rx="67" ry="63" cy="22" fill="#465126" opacity=".22"/>
+      <use href="#mc-crust" y="14" fill="#745323" stroke="#5d411d" stroke-width="2"/>
+      <use href="#mc-crust" y="9" fill="#99903a"/>
+      <path d="M-57 34l6 15 4-5M-45 45l6 17 3-7M-23 60l5 12 3-10M8 58l4 16 6-13M38 48l-5 14 8-8M55 32l-1 13 7-15" fill="#68561f"/>
+      <use href="#mc-crust" fill="url(#mc-top)" stroke="#6b5a20" stroke-width="2.2"/>
+      <use href="#mc-crust" fill="url(#mc-grain)" opacity=".54"/>
+      <path d="M-55-31Q-46-50-24-55M-18-57Q-6-62 6-60M-56-23Q-65-6-61 8M18-55q12 2 15 7" stroke="#d6dd7e" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M-42-45l7 16 14 1-8 3-7-2-3 9-2-12M42-48L22-35l4 10-7 9 3-10-5-11M-64 6l19 6 9-5 8 4-8 1-9 6M-44 50l12-14 8-2-5 5-5 10M-1 63l2-19-10-13 15 12 12-6-11 11M62 10l-9 5-10-5-9 4 11-9 8 5M-3-34l-6 11 7 8-3 10 8-11-8-8" fill="#556d25"/>
+      <use href="#mc-chunk" transform="translate(-16 -40) rotate(23) scale(.9)"/>
+      <use href="#mc-chunk" transform="translate(40 -20) rotate(17) scale(.92)"/>
+      <use href="#mc-chunk" transform="translate(-38 -8) rotate(-32) scale(.85)"/>
+      <use href="#mc-chunk" transform="translate(13 -3) rotate(-20) scale(1.18)"/>
+      <use href="#mc-chunk" transform="translate(-16 21) rotate(7)"/>
+      <use href="#mc-chunk" transform="translate(29 34) rotate(30) scale(.88)"/>
+      <path fill="#fff4c2" d="M0-49l8 2-6 5zM-27 46l5-7 4 6-7 4zM49-4l7 1-6 5zM4 18l6 3-2 5zM-55-12l4-6 3 7z"/>
+    </g>
+  </defs>
+  <path fill="#e2ebd3" d="M0 0h240v240H0z"/>
+  <ellipse cx="125" cy="164" rx="101" ry="41" fill="#7f7f43" opacity=".18"/>
+  <use href="#mc-cookie" transform="translate(146 92) rotate(23) scale(1.1 .96)"/>
+  <use href="#mc-cookie" transform="translate(97 136) rotate(-17) scale(1.12 1)"/>
+  <path fill="#81913c" d="M37 65l6-6 7 5-3 6-8-1zM28 77l4-3 2 5zM58 47l-3-5 5 1zM189 178l6-3 5 6-6 6-8-3zM179 196l3-5 5 3-4 6zM205 171l4-3 2 5zM50 204l6-2-1 6z"/>
+  <path fill="#bbca68" d="M37 65l6-6 7 5-8 2zM189 178l6-3 4 4-8 4zM20 98l4-6 4 6z"/>
+</svg>

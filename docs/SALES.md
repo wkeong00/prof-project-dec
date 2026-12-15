@@ -18,6 +18,8 @@
 
 ## 2. 先走通收款
 
+> 当前跨境业务按 [P1.2 验证清单](VALIDATION.md)先核实马来西亚 Stripe 和一次性 Payment Link。下方 Ko-fi 为原方案备选。每一笔服务只用选定的一条收款路径。
+
 1. 核实经营者实际可用的国家或地区、可商用收款方式、结算币种、提现门槛、预计清算期及费用。只在私下完成认证。进度页仅记路径是否可用、费率与核验日。不能确认就标「待核」。
 2. 独立客源如已有可用于该业务的本地商户收款方式，优先选总成本低且可出具记录的路径。线上默认试 [Ko-fi Commissions](https://help.ko-fi.com/hc/en-us/articles/360016170433-What-are-Ko-fi-Commissions)，连接合资格的 PayPal 或 Stripe。首轮使用免费方案、数字委托、SGD、固定 S$29、同时 1 个名额。平台内找到的客户遵循原平台沟通与收款规则。
 3. 写明交付范围、素材授权、店主账号要求、期限、修改、拒单与退款处理。说明使用 AI 辅助开发和起草译名，并有人工确认，参考 [Ko-fi AI 说明](https://help.ko-fi.com/hc/en-us/articles/19789627403293-Ko-fi-s-stance-on-AI) 与[服务条款设置](https://help.ko-fi.com/hc/en-us/articles/29017015021853-Setting-your-terms)。委托按真实服务收费，不走打赏。

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bc-ridge" x1=".25" y1="0" x2=".6" y2="1">
+      <stop stop-color="#d3792e"/><stop offset=".23" stop-color="#f5b855"/>
+      <stop offset=".53" stop-color="#ffe49a"/><stop offset=".82" stop-color="#ffc85f"/>
+      <stop offset="1" stop-color="#c26b28"/>
+    </linearGradient>
+    <path id="bc-dough" fill-rule="evenodd" d="M0-61C79-61 85 59 0 61C-80 61-83-61 0-61ZM0-23C-31-23-30 23 0 23C30 23 31-23 0-23Z"/>
+    <g id="bc-fold">
+      <path d="M-24-56Q-21-65-9-63Q12-58 12-21Q7-16-2-21Q-2-39-24-56Z" fill="url(#bc-ridge)" stroke="#ae581f" stroke-width="1.6"/>
+      <path d="M-19-58Q-8-63 2-41Q-6-53-19-58M-8-55Q6-48 7-26Q2-43-8-55" fill="#fff2bd"/>
+      <path d="M-20-53Q-4-45 1-21Q-7-41-20-53" fill="#d89036"/>
+      <circle cx="-2" cy="-46" r="1.3" fill="#bb6e2a"/>
+    </g>
+    <g id="bc-arc">
+      <use href="#bc-fold"/><use href="#bc-fold" transform="rotate(20)"/>
+      <use href="#bc-fold" transform="rotate(40)"/>
+    </g>
+    <g id="bc-ring">
+      <use href="#bc-dough" y="21" fill="#913f26" opacity=".22"/>
+      <use href="#bc-dough" y="15" fill="#a45421" stroke="#873d19" stroke-width="3"/>
+      <use href="#bc-dough" y="11" fill="#cf7626"/>
+      <path d="M-57 27l4 14 6 7-4-12M-44 47l7 12 6 4-4-12M-26 54l8 17 7 1-7-18M-5 59l6 15 5-1-4-16M16 56l4 14 6-3-4-16M37 43l4 13 5-5-1-16M52 27l1 13 5-7-1-14" fill="#a65521"/>
+      <use href="#bc-dough" fill="#b45a22"/>
+      <use href="#bc-arc"/><use href="#bc-arc" transform="rotate(60)"/>
+      <use href="#bc-arc" transform="rotate(120)"/><use href="#bc-arc" transform="rotate(180)"/>
+      <use href="#bc-arc" transform="rotate(240)"/><use href="#bc-arc" transform="rotate(300)"/>
+      <path fill="#ffedb6" d="M-52-31Q-31-65 7-60Q-28-57-52-31M-51 22Q-69-1-47-25Q-62-2-51 22" opacity=".7"/>
+    </g>
+  </defs>
+  <path fill="#fbe1d8" d="M0 0h240v240H0z"/>
+  <ellipse cx="121" cy="166" rx="97" ry="39" fill="#be6961" opacity=".17"/>
+  <use href="#bc-ring" transform="translate(150 87) rotate(17) scale(1.04 .87)"/>
+  <use href="#bc-ring" transform="translate(151 141) scale(1.09 .84)"/>
+  <use href="#bc-ring" transform="translate(92 133) rotate(-27) scale(1.15 1)"/>
+  <path d="M50 56l5-7 6 4-3 6-7 1zM36 65l4-4 3 6zM196 192l5-5 6 6-7 3zM171 211l-3-5 7 1zM22 112l3-5 5 5z" fill="#c1752f"/>
+  <path d="M50 56l5-7 5 4-6 3zM63 42l4-3 3 5zM196 192l5-5 4 4zM191 201l3-2 3 3zM35 77l-4-3 6-2z" fill="#ffc55b"/>
+</svg>

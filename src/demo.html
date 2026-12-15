@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>星期天饼屋 · Sunday Crumbs</title>
+<!--STYLE-->
+</head>
+<body>
+<div class="awning"></div>
+<header>
+  <div class="identity">
+    <svg aria-hidden="true" viewBox="0 0 84 84" width="66" height="66">
+      <g stroke="#214637" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21Q19 8 32 11Q41 1 52 11Q64 8 68 23Q80 26 76 41Q84 51 71 60Q71 73 56 73Q49 83 37 76Q23 82 18 69Q4 65 9 51Q0 41 10 33Q6 25 16 21Z" fill="#ffca61"/>
+        <path d="M30 46q1 5 5 6t8-3q3 6 9 4t6-7" fill="none"/>
+        <path d="M31 33l-.5 6m23-6-.5 6" stroke-width="5"/>
+        <path d="M20 43l4 1m38 0 4-1" stroke="#b6472e" stroke-width="5"/>
+        <path d="M26 21l4-2m16 1 2 2M19 57l2 2m23 7 4-2m15-3 1-3" stroke-width="4"/>
+      </g>
+    </svg>
+    <div><strong>Sunday Crumbs</strong><span data-zh="星期天饼屋 · 新加坡" data-en="Home bakery · Singapore"></span></div>
+  </div>
+  <button type="button" id="lang" class="outline" lang="en">English</button>
+</header>
+<main>
+  <section>
+    <div class="headline">
+      <h1 data-zh="本周手作" data-en="This week’s bakes"></h1>
+      <span id="status" class="badge"></span>
+    </div>
+    <p class="note" data-zh="选好点心和自取时段，预览你的 WhatsApp 询单。" data-en="Pick your treats and a pickup time to preview your WhatsApp message."></p>
+    <div id="products"></div>
+    <button id="jump" class="primary" hidden></button>
+  </section>
+  <section class="receipt" id="cart" tabindex="-1">
+    <div class="headline">
+      <h2 data-zh="我的点心盒" data-en="Your box"></h2>
+      <span class="count" id="count">0</span>
+    </div>
+    <div id="lines"></div>
+    <div class="total"><span data-zh="商品小计" data-en="Subtotal"></span><b id="subtotal" aria-live="polite"></b></div>
+    <fieldset><legend data-zh="自取时段 · 新加坡时间" data-en="Pickup time · Singapore"></legend>
+      <div id="times"></div>
+    </fieldset>
+    <p class="fine" id="pickup"></p>
+    <button class="primary" id="preview" disabled></button>
+    <p class="fine center" data-zh="仅供演示，不会发消息或扣款。刷新会清空选择。" data-en="Demo only. No message or payment will be sent. Refreshing clears your box."></p>
+  </section>
+</main>
+<footer>
+  <span data-zh="虚构店铺 · 自取预订演示" data-en="Fictional bakery · Pickup demo"></span>
+  <button class="link" id="learn" data-zh="店主建页服务 · S$29" data-en="Menu setup for bakers · S$29"></button>
+</footer>
+<dialog id="draft" aria-labelledby="draft-title">
+  <h2 id="draft-title" data-zh="询单预览" data-en="Your message"></h2>
+  <p class="note" data-zh="演示不会发送消息。正式预订须等店主回复确认。" data-en="Nothing is sent in this demo. A real booking needs the baker’s confirmation."></p>
+  <textarea readonly rows="8" id="message" aria-label="WhatsApp"></textarea>
+  <button id="copy" class="primary" data-zh="复制清单" data-en="Copy message"></button>
+  <p id="feedback" class="center" role="status"></p>
+  <button class="close link" data-zh="返回修改" data-en="Back to edit"></button>
+</dialog>
+<dialog id="service" aria-labelledby="service-title">
+  <h2 id="service-title" data-zh="店主建页服务" data-en="A menu for your bakery"></h2>
+  <p data-zh="试价 S$29，一次付清。根据你的价目表制作中英双语菜单，含最多 12 个规格、3 个自取时段、二维码、一次修改和改价说明。" data-en="S$29 once. A bilingual menu with up to 12 products and 3 pickup windows, a QR code, one revision and editing instructions."></p>
+  <p data-zh="正式版由顾客打开 WhatsApp 并自行发送询单。库存、金额和自取时间仍由店主确认。" data-en="In a live menu, customers open WhatsApp and send the enquiry themselves. You confirm stock, the final price and pickup."></p>
+  <p class="fine" data-zh="本地样例，尚未开放咨询和付款。" data-en="Local preview. Inquiries and payments are not open yet."></p>
+  <button class="close primary" data-zh="回到样例" data-en="Back to demo"></button>
+</dialog>
+<noscript>请启用 JavaScript。Please enable JavaScript.</noscript>
+<!--SCRIPT-->
+</body>
+</html>

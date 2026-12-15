@@ -1,0 +1,31 @@
+{
+  "mode": "demo",
+  "phone": null,
+  "defaultLang": "zh",
+  "currency": "SGD",
+  "name": { "zh": "星期天饼屋", "en": "Sunday Crumbs" },
+  "pickup": { "zh": "自取地点由店主确认", "en": "Pickup point confirmed by the baker" },
+  "open": true,
+  "items": [
+    {
+      "id": "A", "image": "images/pineapple.svg", "available": true,
+      "name": { "zh": "金黄凤梨酥", "en": "Pineapple tarts" },
+      "size": { "zh": "6 粒装", "en": "Box of 6" }, "priceCents": 1250
+    },
+    {
+      "id": "B", "image": "images/butter.svg", "available": true,
+      "name": { "zh": "奶油曲奇", "en": "Butter swirls" },
+      "size": { "zh": "1 盒", "en": "One box" }, "priceCents": 890
+    },
+    {
+      "id": "D", "image": "images/matcha.svg", "available": true,
+      "name": { "zh": "抹茶白巧软饼", "en": "Matcha cookies" },
+      "size": { "zh": "4 片装", "en": "Box of 4" }, "priceCents": 1080
+    },
+    {
+      "id": "C", "image": "images/sesame.svg", "available": false,
+      "name": { "zh": "黑芝麻方酥", "en": "Black sesame bites" },
+      "size": { "zh": "8 块装", "en": "Box of 8" }, "priceCents": 960
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Only synthetic demo content belongs in this repository.
+.env
+.env.*
+*.local.*
+/private/
+/customers/
+/dist/
+/artifacts/
+test-results/
+playwright-report/
+node_modules/
+*.log
+*.pem
+*.key
+*.zip
+.DS_Store
+Thumbs.db
