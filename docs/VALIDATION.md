@@ -50,7 +50,7 @@
 
 ## 3. 跨境首单试算
 
-首轮按新加坡客户支付 SGD、马来西亚商家收 MYR 评估。**优先验证 Stripe Malaysia 的一次性 Payment Link**。直接客源少一层平台费，网页内无需接触银行卡数据。先确认能激活账户和提现，再开真实链接。
+首轮按新加坡客户支付 SGD、马来西亚商家收 MYR 评估。最初优先验证 Stripe Malaysia 的一次性 Payment Link。因正式激活表单要求登记资料，2026-12-17 转为[先核实 PayPal](#paypal-check)。保留原试算用于比较，先确认能激活账户和提现，再开真实链接。
 
 - [本地定价](https://stripe.com/en-my/pricing)列明无开户设置费。[支付费率](https://stripe.com/en-my/payments/pricing)为卡支付 3% + RM1，国际卡另加 1%，需换汇另加 2%。按标准出款，不选即时出款。以账户和实际订单适用费率为准。
 - [Payment Links](https://stripe.com/en-my/checkout/payment-links)可在后台创建一次性付款页。收取的是建页服务费。点心预订演示不集成支付，不在前端保存密钥。
@@ -104,3 +104,12 @@
 - [Stripe 网站要求](https://support.stripe.com/questions/business-website-for-account-activation-faq?locale=en-GB)允许公开业务网站、社交主页或应用。名称和服务必须与申报一致，销售前补齐客服、退款、争议和适用的取消规则。现有虚构饼屋仅用于演示。先准备独立建页服务介绍，待核准对外名称、联系方式和条款后再发布。无需为此先买域名。
 - [PayPal Malaysia 协议](https://www.paypal.com/my/legalhub/paypal/useragreement-full?locale.x=en_MY)允许个人账户收商品与服务款，主要用于销售时建议商业账户。马来西亚账户只能提现至本人当地银行。仍需核实经营资格、银行用途、账户限制和最低提现额。收款渠道不改变当地登记义务。
 - 按[跨境商业费率](https://www.paypal.com/my/business/paypal-business-fees)算，S$29 扣 4.4% 与 S$0.50 后约 S$27.22。[个人费率表](https://www.paypal.com/my/digital-wallet/paypal-consumer-fees)列出收款或提现换汇加价 2.5%，提至本地银行低于 RM400 另收 RM3。假设已含换汇费用的成交汇率为 3.00，估计可得 RM78.66，未扣其他费用。RM400 是手续费分界，单笔能否提现待核。未实收。
+
+<a id="paypal-check"></a>
+
+### 2026-12-17 零预付方案 · PayPal Malaysia
+
+1. 本人在[马来西亚官方入口](https://www.paypal.com/my/signin)登录，有账户就沿用。没有账户再[按用途选择](https://www.paypal.com/my/webapps/mpp/account-selection)。[开户免费](https://www.paypal.com/my/cshelp/article/what-is-paypalme-help432?locale.x=en_MY)。[官方账户说明](https://www.paypal.com/my/business/open-business-account)列出个人账户可用于偶尔销售，若主要用于销售则建议商业账户。商业账户指引列有登记号和商业银行资料，不假填、不自动升级。
+2. 登录后查收款限制和币种。优先查看[请求付款](https://www.paypal.com/my/cshelp/article/how-do-i-send-a-money-request-help1151?locale.x=en_MY)或[无需设置费和月费的发票](https://www.paypal.com/my/cshelp/article/how-much-does-it-cost-to-use-paypal-invoicing-help311?locale.x=en_MY)。只核对商品与服务、SGD 29.00 × 1、一次性建页费。若须先输入客户资料，停在该页并记录待核。不要生成公开链接或发送请求。
+3. 核实本地银行可用性、最低提现、暂缓放款、换汇和费用。没有余额或无法查看时标记待核，不自付测试。银行资料由本人在平台核对。以实际净入账更新账本。
+4. 经营登记另行核实。[适用范围包括马来西亚半岛及纳闽](https://ssm.com.my/Pages/Legal_Framework/Registration-of-Business-Act.aspx)。按[《商业登记法》第 5 条](https://www.ssm.com.my/acts/fscommand/a0197s0005.htm)，适用业务须自开始经营起 30 天内申请登记，不能按首次提现日推算。核对上文 SPPP 免费条件，按[SSM 通告](https://www.ssm.com.my/bm/Lists/Announcement/AnnouncementDetails.aspx?ID=477)由本人从 [SSM4U](https://www.ssm4u.com.my/) 进入 EzBiz 查资格。实际适用性、起算日、豁免与费用均须独立确认。
