@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Bakery menu setup · 双语菜单建页服务</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; color:#183f31; background:#fcf8ee; font:1rem/1.55 system-ui,"Microsoft YaHei",sans-serif; overflow-wrap:anywhere }
+  header,main,footer { width:min(90%,1090px); margin:auto }
+  header,footer,.total,.when,li,.fee { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  header,footer { padding:20px 0 }
+  header { border-bottom:1px solid #c7ccbc }
+  header strong { display:flex; align-items:center; gap:10px }
+  header strong:before { content:""; width:30px; height:24px; border-radius:3px 3px 10px 10px; background:repeating-linear-gradient(90deg,#195139 0 6px,#ffca60 6px 12px) }
+  button,summary,a { cursor:pointer; color:inherit; font:inherit; font-weight:650 }
+  button { background:none; border:1px solid; border-radius:50px; padding:7px 19px }
+  :focus-visible { outline:3px solid #b64d23; outline-offset:4px }
+  .hero { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:6%; padding:clamp(36px,6vw,88px) 0 }
+  h1,h2,p,ul { margin:0 }
+  h1 { font:700 clamp(2.45rem,5.1vw,4.4rem)/1.03 Georgia,serif; letter-spacing:-.045em; text-wrap:balance }
+  h1:lang(zh) { font-family:inherit; line-height:1.2; letter-spacing:0 }
+  .lead { font-size:1.12rem; max-width:45ch; margin:22px 0 }
+  .fee { justify-content:flex-start; margin-bottom:20px; font-weight:600 }
+  .fee b { font-size:1.3rem; background:#ffd475; padding:2px 10px; border-radius:6px }
+  a { display:inline-flex; gap:24px; align-items:center; background:#195139; color:white; padding:15px 22px; border-radius:12px; text-decoration:none }
+  a:hover { background:#103927 }
+  .hint,footer { color:#556558; font-size:.9rem }
+  .hint { margin-top:10px }
+  .panel { padding:clamp(16px,3.4vw,48px) clamp(12px,2.5vw,36px); border-radius:24px; background-color:#dbe6cb;
+    background-image:linear-gradient(#ffffff52 1px,transparent 1px),linear-gradient(90deg,#ffffff52 1px,transparent 1px); background-size:26px 26px }
+  .ticket { background:#fffefa; padding:clamp(16px,2.2vw,30px); box-shadow:0 10px 20px #183f3117; position:relative }
+  .ticket:after { content:""; position:absolute; inset:100% 0 auto; height:10px;
+    background:linear-gradient(135deg,#fffefa 50%,transparent 51%) 0 0/18px 100%,linear-gradient(225deg,#fffefa 50%,transparent 51%) 0 0/18px 100% }
+  .ticket h2 { font:italic 700 1.5rem Georgia,serif }
+  .tag { color:#8f431e; font-weight:750; font-size:.78rem; text-transform:uppercase; letter-spacing:.09em; margin-bottom:6px }
+  ul { list-style:none; padding:16px 0; margin:18px 0; border-block:1px dashed #b3b9aa }
+  li { margin:0; font-size:.95rem }
+  li+li { margin-top:12px }
+  li span { flex:1 1 8ch }
+  li b { margin-left:auto }
+  img { border-radius:9px; object-fit:cover }
+  .total b { font-size:1.3rem }
+  .when { margin-top:6px; font-size:.9rem }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; border-block:1px solid #c7ccbc; padding:30px 0; counter-reset:step }
+  .steps h2 { font-size:1.08rem; margin-bottom:9px }
+  .steps h2:before { counter-increment:step; content:"0" counter(step); font:italic 700 1.25rem Georgia,serif; color:#a14a23; margin-right:12px }
+  details { padding:18px 0; border-bottom:1px solid #c7ccbc }
+  details p { margin-top:10px; max-width:75ch }
+  @media(max-width:800px) {
+    .hero,.steps { grid-template-columns:minmax(0,1fr); gap:26px }
+    .panel { padding:24px 14px 32px }
+    .hero { padding:30px 0 }
+    .lead { margin:16px 0; font-size:1rem }
+    li { gap:7px }
+    img { width:42px; height:42px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <strong data-zh="烘焙店双语菜单">Bakery menu setup</strong>
+  <button id="lang" lang="zh-Hans">中文</button>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <h1 data-zh="口味、盒数、取货时间，一条消息说清。">Get the whole order in one WhatsApp message.</h1>
+      <p class="lead" data-zh="把你的价目表做成中英双语手机菜单。顾客选好点心和自取时间，核对小计后自己发送询单。你回复确认库存、金额和时段。">We turn your price list into a mobile menu in English and Chinese. Customers pick their bakes and a pickup time, check the subtotal and send you a message. You confirm stock, price and pickup.</p>
+      <p class="fee"><b>S$29</b> <span data-zh="每店一次建页费">One-time setup per bakery</span></p>
+      <a id="demo" href="index.html#en"><span data-zh="试用样例菜单">Try the sample menu</span><span aria-hidden="true">→</span></a>
+      <p class="hint" data-zh="演示不会发送消息或扣款。">The demo sends no messages and takes no payments.</p>
+    </div>
+    <aside class="panel">
+      <div class="ticket">
+        <p class="tag" data-zh="虚构饼屋 · 顾客询单示例">Example enquiry · Fictional bakery</p>
+        <h2>Sunday Crumbs</h2>
+        <ul><!--LINES--></ul>
+        <p class="total"><span data-zh="点心小计">Bakery subtotal</span><b><!--SUBTOTAL--></b></p>
+        <p class="when"><span data-zh="周六自取">Saturday pickup</span><b>14:00–16:00</b></p>
+      </div>
+    </aside>
+  </section>
+  <section class="steps">
+    <div>
+      <h2 data-zh="提供菜单">Share your menu</h2>
+      <p data-zh="一张价目表，最多 12 个固定价规格、3 个自取时段、4 张已授权照片和一个公开业务号码。">Send up to 12 fixed-price options, 3 pickup times, 4 photos you can use and one public WhatsApp number.</p>
+    </div>
+    <div>
+      <h2 data-zh="核对首版">Check the preview</h2>
+      <p data-zh="付款和资料齐全后 48 小时内看首版。请核对译名、金额和取货时间，一次汇总修改意见。">Review the first version within 48 hours of payment and receipt of all materials. Check both languages, prices and times. One round of edits is included.</p>
+    </div>
+    <div>
+      <h2 data-zh="确认后上线">Share your link</h2>
+      <p data-zh="确认后协助上线。你拿到菜单链接、二维码、源文件和改价说明。菜单不收款，也不自动锁库存。">Once you approve, we help publish the menu. You get the link, QR code, source files and editing guide. The menu takes enquiries only, with no payments or stock reservations.</p>
+    </div>
+  </section>
+  <details>
+    <summary data-zh="修改、取消与退款（草案）">Edits, cancellations and refunds (draft)</summary>
+    <p data-zh="上线后 7 天内免费修复与确认稿不符的问题。如需取消、申请退款或提出异议，请在原接单渠道提供订单编号和问题说明。若我们无法按约交付，可协商新交期或原路全额退款。">For 7 days after launch we fix differences from the approved version at no charge. For cancellations, refunds or disputes, reply in the original order channel with your order reference and the issue. If we cannot deliver as agreed, choose a new deadline or a full refund to the original payment method.</p>
+  </details>
+</main>
+<footer data-zh="本地预览 · 尚未开放咨询、接单或付款。">Local preview · Enquiries, orders and payments are closed.</footer>
+<script>
+  const toggle = document.getElementById('lang')
+  const copy = Array.from(document.querySelectorAll('[data-zh]'), node => [node, node.textContent])
+  toggle.onclick = () => {
+    const zh = document.documentElement.lang === 'en'
+    document.documentElement.lang = zh ? 'zh-Hans' : 'en'
+    for (const [node, en] of copy) node.textContent = zh ? node.dataset.zh : en
+    document.getElementById('demo').href = zh ? 'index.html' : 'index.html#en'
+    toggle.lang = zh ? 'en' : 'zh-Hans'
+    toggle.textContent = zh ? 'English' : '中文'
+  }
+</script>
+</body>
+</html>

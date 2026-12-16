@@ -1,6 +1,6 @@
 // Generate a portable, offline-only demo. No shop configuration is accepted.
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
-import { validateMenu } from '../src/order.mjs'
+import { validateMenu, order, money } from '../src/order.mjs'
 import { demoSlots } from '../src/demo-slots.mjs'
 
 const path = file => new URL('../' + file, import.meta.url)
@@ -25,6 +25,22 @@ const css = await source('src/demo.css')
 const html = (await source('src/demo.html'))
   .replace('<!--STYLE-->', () => '<style>' + css + '</style>')
   .replace('<!--SCRIPT-->', () => '<script type="module">' + bundle + '</script>')
+
+// Keep the baker-facing receipt in sync with the offline menu.
+const now = Date.now()
+const slots = demoSlots(now)
+const example = order({ ...menu, slots }, { now, quantities: { A: 2, B: 1 }, slotId: slots[0].id })
+if (example.error) throw new Error('Invalid service preview: ' + example.error)
+const escape = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;')
+const lines = example.lines.map(({item, quantity, subtotalCents}) => `
+      <li><img src="${pictures[item.id]}" alt="" width="64" height="56">
+        <span><span data-zh="${escape(item.name.zh)}">${escape(item.name.en)}</span> × ${quantity}</span>
+        <b>${money(subtotalCents)}</b></li>`).join('')
+const service = (await source('src/service.html'))
+  .replace('<!--LINES-->', () => lines)
+  .replace('<!--SUBTOTAL-->', () => money(example.totalCents))
 await mkdir(path('dist'), { recursive: true })
 await writeFile(path('dist/index.html'), html)
+await writeFile(path('dist/service.html'), service)
 console.log('Offline demo: dist/index.html (' + Buffer.byteLength(html) + ' bytes)')
+console.log('Offline service preview: dist/service.html')

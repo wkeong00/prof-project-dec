@@ -95,3 +95,12 @@
 已在 Sandbox 按上述名称与说明新增一个测试商品，仅将该商品计价币种从默认 MYR 切换到 SGD。复测时在同一沙盒中选用已有商品。结账预览显示 SGD 29.00，数量固定为 1，一次性收费，无运费、附加项目或订阅。未创建或分享付款链接，未提交测试或真实付款。
 
 后台提示继续完成商家资料。正式商户展示、买家最终币种、实际费率、收款与银行出款能力仍待验证。
+
+### 2026-12-17 激活页与备用路径
+
+当前马来西亚激活页要求填写与商业登记号（BRN）相符的法定名称，还列出 SST 登记状态、地址、业务电话与网址。停在表单，未代填或提交。此页没有显示切换到未登记个人的选项。[电子发票规则](https://support.stripe.com/questions/understanding-e-invoicing-requirements-for-malaysia)涉及个人证件的说明仅适用于相应税务资料，不能据此用证件号代填 BRN。按[验证指南](https://support.stripe.com/questions/stripe-verification-guide)核实实际主体与后台要求。
+
+- 若已有适用登记，由本人核对名称和主体，资料只在官方页面填写。若没有，先确认适用地区与登记要求。SSM [免费登记计划 SPPP](https://www.ssm.com.my/bm/Pages/FAQ/SOALAN-SOALAN%20LAZIM%20%28FAQ%29%20SKIM%20PENDAFTARAN%20PERNIAGAAN%20PERCUMA%20%28SPPP%29.pdf)自 2026-06-01 起为符合条件的 B40 创业者或全日制学生提供一次两年豁免，受资格和剩余拨款限制。常规本名 RM30、商号 RM60 均为**每年**费用。上文算例只扣首年，续费另算。
+- [Stripe 网站要求](https://support.stripe.com/questions/business-website-for-account-activation-faq?locale=en-GB)允许公开业务网站、社交主页或应用。名称和服务必须与申报一致，销售前补齐客服、退款、争议和适用的取消规则。现有虚构饼屋仅用于演示。先准备独立建页服务介绍，待核准对外名称、联系方式和条款后再发布。无需为此先买域名。
+- [PayPal Malaysia 协议](https://www.paypal.com/my/legalhub/paypal/useragreement-full?locale.x=en_MY)允许个人账户收商品与服务款，主要用于销售时建议商业账户。马来西亚账户只能提现至本人当地银行。仍需核实经营资格、银行用途、账户限制和最低提现额。收款渠道不改变当地登记义务。
+- 按[跨境商业费率](https://www.paypal.com/my/business/paypal-business-fees)算，S$29 扣 4.4% 与 S$0.50 后约 S$27.22。[个人费率表](https://www.paypal.com/my/digital-wallet/paypal-consumer-fees)列出收款或提现换汇加价 2.5%，提至本地银行低于 RM400 另收 RM3。假设已含换汇费用的成交汇率为 3.00，估计可得 RM78.66，未扣其他费用。RM400 是手续费分界，单笔能否提现待核。未实收。

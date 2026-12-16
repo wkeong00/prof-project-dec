@@ -6,7 +6,8 @@
 
 ### 本地复测
 
-- 使用 Node.js 24。从仓库根目录执行 `node --test`，再运行 `node scripts/build-demo.mjs`。直接打开 `dist/index.html`。仅从 `fixtures/demo/` 构建，检测到正式模式或配置了电话号码时拒绝打包。
+- 使用 Node.js 24。从仓库根目录执行 `node --test`，再运行 `node scripts/build-demo.mjs`。打开 `dist/service.html` 看建页服务，或打开 `dist/index.html` 单独试菜单。仅从 `fixtures/demo/` 读取菜单数据，检测到正式模式或配置了电话号码时拒绝打包。
+- 服务页的两行示例和小计由演示菜单计算。切换语言后试用入口应打开相应语言的菜单。正式发布前另行确认经营名称、公开咨询渠道、取消与退款争议处理方式，替换预览提示与草案。虚构饼屋名不能用于申请收款。
 - 可选浏览器检查用本机 Chrome 及 Node 可解析的 Playwright（本次使用 1.62.1），执行 `node scripts/check-demo.cjs`。脚本在断网浏览器环境验证加减、金额、语言、时段、弹窗和复制失败回退，把本地截图写入被忽略的 `artifacts/`。不读取或改写真实剪贴板。
 - 插画为本项目自制 SVG。样例按新加坡日期生成下一个周末的两个时段和一条过期测试记录。生产日期必须由店主确认，不得套用滚动演示时段。
 

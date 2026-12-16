@@ -1,7 +1,7 @@
 // Bundled into the demo module after order.mjs, demo-slots.mjs and the synthetic menu.
 const el = id => document.getElementById(id)
 const quantities = Object.create(null)
-let lang = menu.defaultLang
+let lang = location.hash === '#en' ? 'en' : menu.defaultLang
 let slotId = ''
 const t = (zh, en) => lang === 'zh' ? zh : en
 const make = (tag, label, cls) => {
