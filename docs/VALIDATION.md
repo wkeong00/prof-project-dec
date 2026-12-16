@@ -79,3 +79,12 @@
 - [ ] 确认真实适用主体、经营登记要求、结算银行和可用币种。账户持有人自行完成登录与身份核验，资料不存仓库。
 - [ ] 确认后台实收与出款都可用，检查限制项。沙盒里先预览一次性 S$29 付款流程，不对外发链接或实际扣款。
 - [ ] 按后台费率更新试算。正式获准接单后再生成真实链接，最终以验收后实际银行入账认定现金结余。
+
+### 2026-12-17 沙盒验收准备
+
+按 [Stripe 账户设置](https://docs.stripe.com/get-started/account/set-up)和[沙盒说明](https://docs.stripe.com/testing/overview)，注册后可先验证测试流程，实际经营审核与放款能力另行核对。账户由本人在[官方页面](https://dashboard.stripe.com/register)创建或登录。若已有账户先登录，不重复注册。
+
+1. 确认界面明确处在沙盒，按 [Payment Links 指南](https://docs.stripe.com/payment-links/create)准备单次付款项目。若无法辨别环境，停止创建。不要转到正式模式测试。
+2. 预设商品名为 `Bilingual bakery menu setup`。简述为 `One mobile menu for one bakery, up to 12 items and 3 pickup slots, QR code, editing guide and one revision.` 此项目只收建页费。
+3. 核对 SGD 29.00、数量 1、一次性、无运费、无附加项目或订阅。确认结账页展示的商户、价格、币种和服务内容与订单一致。若发生自动换币或差额，记录原因再继续。
+4. 只记录通过、失败或待核及日期，不在公开仓库放后台截图、链接、账号、密钥或买家信息。沙盒结果不计订单或收入，不能代替真实商户审核。
