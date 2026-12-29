@@ -50,7 +50,7 @@
 
 ## 3. 跨境首单试算
 
-首轮按新加坡客户支付 SGD、马来西亚商家收 MYR 评估。最初优先验证 Stripe Malaysia 的一次性 Payment Link。因正式激活表单要求登记资料，2026-12-17 转为[先核实 PayPal](#paypal-check)。保留原试算用于比较，先确认能激活账户和提现，再开真实链接。
+首轮按新加坡客户支付 SGD、马来西亚商家收 MYR 评估。最初优先验证 Stripe Malaysia 的一次性 Payment Link。因正式激活表单要求登记资料，2026-12-17 转为[核实 PayPal](#paypal-check)，2026-12-30 实查无法交易，改查[商户码与直接结算](#qrpay-check)。原试算保留作比较。
 
 - [本地定价](https://stripe.com/en-my/pricing)列明无开户设置费。[支付费率](https://stripe.com/en-my/payments/pricing)为卡支付 3% + RM1，国际卡另加 1%，需换汇另加 2%。按标准出款，不选即时出款。以账户和实际订单适用费率为准。
 - [Payment Links](https://stripe.com/en-my/checkout/payment-links)可在后台创建一次性付款页。收取的是建页服务费。点心预订演示不集成支付，不在前端保存密钥。
@@ -113,3 +113,23 @@
 2. 登录后查收款限制和币种。优先查看[请求付款](https://www.paypal.com/my/cshelp/article/how-do-i-send-a-money-request-help1151?locale.x=en_MY)或[无需设置费和月费的发票](https://www.paypal.com/my/cshelp/article/how-much-does-it-cost-to-use-paypal-invoicing-help311?locale.x=en_MY)。只核对商品与服务、SGD 29.00 × 1、一次性建页费。若须先输入客户资料，停在该页并记录待核。不要生成公开链接或发送请求。
 3. 核实本地银行可用性、最低提现、暂缓放款、换汇和费用。没有余额或无法查看时标记待核，不自付测试。银行资料由本人在平台核对。以实际净入账更新账本。
 4. 经营登记另行核实。[适用范围包括马来西亚半岛及纳闽](https://ssm.com.my/Pages/Legal_Framework/Registration-of-Business-Act.aspx)。按[《商业登记法》第 5 条](https://www.ssm.com.my/acts/fscommand/a0197s0005.htm)，适用业务须自开始经营起 30 天内申请登记，不能按首次提现日推算。核对上文 SPPP 免费条件，按[SSM 通告](https://www.ssm.com.my/bm/Lists/Announcement/AnnouncementDetails.aspx?ID=477)由本人从 [SSM4U](https://www.ssm4u.com.my/) 进入 EzBiz 查资格。实际适用性、起算日、豁免与费用均须独立确认。
+
+### 2026-12-30 核验结果 · PayPal 暂停
+
+已在登录后的首页和调解中心核实，当前路径无法交易，无可执行的自助恢复步骤。按[马来西亚用户协议](https://www.paypal.com/my/legalhub/paypal/useragreement-full?locale.x=en_MY)不通过新增账号绕过限制。遵照用户决定，不联系客服，不尝试开票、绑卡、发出付款请求或提现。此前的费率试算保留为历史参考。
+
+<a id="qrpay-check"></a>
+
+### 2026-12-30 商户码与直接结算
+
+**首选核验 Maybank QRPayBiz。** [官方注册图解](https://www.maybank2u.com.my/iwov-resources/pdf/upload/maybank-qrpaybiz-merchant-sign-up-guide.pdf)有个人证件和居家经营选项。[商户 FAQ](https://www.maybank2u.com.my/iwov-resources/pdf/personal/digital_banking/faq-qrpaybiz-merchant.pdf)列明 18 岁及以上个人可申请，支持参与机构的跨境付款，MYR 直接入账。[银行说明](https://www.maybank2u.com.my/maybank2u/malaysia/en/articles/investments/business/the-new-qr-payment-fee-in-2027.page)列出 DuitNow QR 目前商户扣率 0%，以适用条款及实际费率为准。未申请、未授权交易，不据此认定已有资格。
+
+1. 仅由本人在手机上的官方 App 操作（[iOS](https://apps.apple.com/my/app/maybank-qrpaybiz/id1320603823) · [Android](https://play.google.com/store/apps/details?id=com.maybank.quickmerchant)）。已有商户账号先查看状态。新申请在 Register 查看适用的门店类型和证件类型。按实际情况选择，提供的是建页服务。若只接受商业登记号或要求付费，停下核实。不要以个人转账码代收服务款。
+2. 先读[商户条款第 3.3、3.5 节](https://www.maybank2u.com.my/iwov-resources/pdf/personal/digital_banking/qrpaybiz-merchant-tnc.pdf)。个人注册的商户名源于证件姓名，最多 25 个字符，不能自行改名。结算可选本人符合条件的 Maybank 储蓄或往来户口等。指定有存折的储蓄户口会转为无存折。开户、条款确认、验证、账户选择都由本人决定。商户申请与法定经营登记分别核实。
+3. [两国央行联合公告](https://www.mas.gov.sg/news/media-releases/2023/launch-of-cross-border-qr-code-payments-connectivity-between-singapore-and-malaysia)涵盖跨境电商，[PayNet](https://knowledgebase.paynet.my/hc/en-us/articles/49584176719513-How-Can-Merchants-Use-DuitNow-QR)允许在线展示商户码。具体付款端须单独确认。[UOB TMRW](https://www.uob.com.sg/personal/digital-banking/overseas-payments/scan-to-pay.html)提供图片上传，DuitNow QR 最低 RM1，页面以出境消费为例。[Maybank 新加坡说明](https://www.maybank2u.com.sg/iwov-resources/sg/pdf/faq/personal/eservices/scan-pay.pdf)线上支付只列 PayNow QR 和 NETS QR。尚未验证特定新加坡店主在当地远程支付此项服务。获许可后只预览商户、用途、MYR 金额、SGD 总支出和费用，止于付款确认前。
+
+**备选为买方已有的 Wise Business。** [企业付款规则](https://wise.com/help/articles/2950528/how-do-i-send-money-as-a-business)要求代企业付款按企业身份办理。[MYR 指南](https://wise.com/help/articles/2932332/guide-to-myr-transfers)支持直接汇至马来西亚银行，卖方无需在 Wise 提现。仍须确认收款户口允许相应用途，不能由商户码资格推定普通银行转账也适用。不要为这一单购买账户配套。
+
+在[新加坡企业计算器](https://wise.com/sg/business/)输入发送总额 SGD 29，收款币种 MYR。页面显示 PayNow 方式总费用 SGD 0.66 已含在总额中，当时汇率 3.1973，预计到账 `(29 − 0.66) × 3.1973 ≈ RM90.61`。未填写收款人或转账。此例仅验证可小额报价，不能当作商户码汇率、预期利润或真实入账。
+
+**其他选择。** [TNG Individual Traders](https://merchantsupport.tngdigital.com.my/hc/en-us/articles/360062016514-How-does-a-new-merchant-apply-for-a-DuitNow-QR-code)可作为另一商户码渠道。[申请免费](https://merchantsupport.tngdigital.com.my/hc/en-us/articles/47529377817625-Are-there-any-fees-for-applying-for-a-Business-Account)，[2027-01-01 起符合计费条件的收款扣 0.5%](https://merchantsupport.tngdigital.com.my/hc/en-us/articles/65234777286809-When-will-the-MDR-waiver-end)，[小额商户返还条件](https://merchantsupport.tngdigital.com.my/hc/en-us/articles/65235078148377-What-is-the-MDR-rebate-and-who-qualifies)另核。暂不并行申请。Fiverr 按示例 US$22 订单的 [80% 分成](https://help.fiverr.com/hc/en-us/articles/9234443621137-Your-earnings-page)只得 US$17.60，低于[直接银行提现最低 US$20](https://help.fiverr.com/hc/en-us/articles/14257019400465-Setting-up-Payoneer-as-a-payout-method)，不优先。

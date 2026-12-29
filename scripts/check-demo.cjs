@@ -3,10 +3,58 @@ const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
 const { pathToFileURL } = require('node:url')
 const { resolve } = require('node:path')
-const { mkdir } = require('node:fs/promises')
+const { mkdir, stat } = require('node:fs/promises')
 const url = pathToFileURL(resolve(__dirname, '../dist/index.html')).href
+const serviceUrl = new URL('service.html',url).href
+
+async function checkKeyboardOrder(page) {
+  const $ = selector => page.locator(selector)
+  const press = key => page.keyboard.press(key)
+  const focused = locator => locator.evaluate(node => node === document.activeElement)
+  // Reach each control through the actual tab order, including the mobile cart shortcut.
+  const tabTo = async (target, key = 'Tab') => {
+    for (let i = 0; i < 10; i++) {
+      await press(key)
+      if (await focused(target)) return
+    }
+    assert.fail(key + ' could not reach ' + target)
+  }
+  const add = page.getByRole('button',{name:'Add Pineapple tarts'})
+  await tabTo(add)
+  await press('Enter')
+  assert.equal(await $('#subtotal').textContent(),'S$12.50')
+  assert.ok(await $('#preview').isDisabled())
+  if (await $('#jump').isVisible()) {
+    await tabTo($('#jump'))
+    await press('Enter')
+    assert.ok(await focused($('#cart')))
+  }
+  await tabTo($('#times input').first())
+  await press('Space')
+  await press('ArrowDown')
+  assert.ok(await $('#times input').last().isChecked())
+  await tabTo($('#preview'))
+  await press('Enter')
+  assert.ok(await focused($('#copy')))
+  assert.match(await $('#message').inputValue(),/Total: S\$12\.50\nPickup: .*10:00–12:00/)
+  await press('Escape')
+  assert.ok(await $('#draft').isHidden())
+  assert.ok(await focused($('#preview')))
+  await tabTo(page.getByRole('button',{name:'Remove Pineapple tarts'}),'Shift+Tab')
+  await press('Space')
+  assert.ok(await focused(add))
+  assert.equal(await $('#count').textContent(),'0')
+  assert.equal(await $('#subtotal').textContent(),'S$0.00')
+  assert.ok(await $('#preview').isDisabled())
+  assert.ok(await $('#jump').isHidden())
+}
 
 async function run() {
+  for (const file of [url, serviceUrl]) {
+    const { size } = await stat(new URL(file))
+    assert.ok(size <= 1024 * 1024, file + ' exceeds 1 MiB')
+    console.log(new URL(file).pathname.split('/').pop() + ': ' + size + ' bytes')
+  }
   const browser = await chromium.launch({channel:'chrome', headless:true})
   try {
     await mkdir('artifacts', { recursive:true })
@@ -27,7 +75,6 @@ async function run() {
       })
       const $ = selector => page.locator(selector)
       const checkSize = async () => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),true)
-      const serviceUrl = new URL('service.html',url).href
       await page.goto(serviceUrl)
       await checkSize()
       assert.equal(await $('.fee b').textContent(),'S$29')
@@ -105,6 +152,7 @@ async function run() {
       assert.ok(await $('#lang').evaluate(btn => btn === document.activeElement))
       await page.keyboard.press('Enter')
       assert.equal(await $('#lang').textContent(), '中文')
+      await checkKeyboardOrder(page)
       assert.deepEqual(errors, [])
       await page.close()
       console.log('Passed offline Chrome at '+width+'px')
