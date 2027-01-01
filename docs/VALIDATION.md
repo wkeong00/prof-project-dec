@@ -120,6 +120,16 @@
 
 <a id="qrpay-check"></a>
 
+<a id="qrpay-business"></a>
+
+### 2027-01-02 手机端已确认个人申请入口
+
+本人确认注册流程有 `IC No.` 选项。实际商户审核、此类线上服务能否适用和新加坡买家的远程付款能力仍待验证。未代办开户或发起交易。
+
+1. 先看[商户条款第 3.3 节](https://www.maybank2u.com.my/iwov-resources/pdf/personal/digital_banking/qrpaybiz-merchant-tnc.pdf#page=7)。个人申请会用证件姓名生成商户名，最多 25 个字符，不能自行更改。商户提供的公开资料可能出现在 Maybank2u，包括联系方式、地址或坐标。先核实显示范围，不能假定勾选居家经营就会隐藏住址。
+2. 只有本人了解条款并决定申请，才按[注册图解第 3 页](https://www.maybank2u.com.my/iwov-resources/pdf/upload/maybank-qrpaybiz-merchant-sign-up-guide.pdf#page=3)在官方 App 完成身份与手机验证、设置门店登录资料。先停在 `Tell Us About Your Business`。查看 `Business Type` 是否有符合实际的网页设计类别，核对 `Home-based Business` 和地址展示说明。仅实际居家经营才选该项。提供的是网页制作服务，虚构饼屋名、餐饮类别和样例菜单均不能用于商户申请。
+3. 如要求 BRN、费用或没有适用类别，先停下。暂不选择结算户口或确认创建账户。只记录选项名称或阻碍，证件、验证码、登录信息、地址、银行资料和收款码均不分享。[SSM 新业务登记指引](https://ssm.com.my/Documents/Ezbiz%20Online%20User%20Guideline/GUIDELINE-FOR-REGISTRATION-OF-NEW-BUSINESS.pdf#page=1)要求适用业务自开始经营起 30 天内登记，银行提供个人入口不构成豁免。
+
 ### 2026-12-30 商户码与直接结算
 
 **首选核验 Maybank QRPayBiz。** [官方注册图解](https://www.maybank2u.com.my/iwov-resources/pdf/upload/maybank-qrpaybiz-merchant-sign-up-guide.pdf)有个人证件和居家经营选项。[商户 FAQ](https://www.maybank2u.com.my/iwov-resources/pdf/personal/digital_banking/faq-qrpaybiz-merchant.pdf)列明 18 岁及以上个人可申请，支持参与机构的跨境付款，MYR 直接入账。[银行说明](https://www.maybank2u.com.my/maybank2u/malaysia/en/articles/investments/business/the-new-qr-payment-fee-in-2027.page)列出 DuitNow QR 目前商户扣率 0%，以适用条款及实际费率为准。未申请、未授权交易，不据此认定已有资格。
